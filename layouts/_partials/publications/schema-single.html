@@ -21,17 +21,17 @@
   {{- end -}}
 {{- end -}}
 
+{{- /* Its images go through the article: the featured one, the share one,
+       those of the page and of its blocks, see func/GetSchemaArticle.html
+       (hugolify-theme v2.88.0 or later). */ -}}
 {{- $article := partial "func/GetSchemaArticle.html" (dict
   "page" .
   "author" $authors
   "publisher" $publisher
+  "images" .Params.images
 ) -}}
 {{- with $sameAs -}}
   {{- $article = merge $article (dict "sameAs" .) -}}
-{{- end -}}
-{{- /* The featured image and those of the page, see func/GetSchemaImages.html. */ -}}
-{{- with partial "func/GetSchemaImages.html" (dict "page" . "images" .Params.images) -}}
-  {{- $article = merge $article (dict "image" .) -}}
 {{- end -}}
 {{- with partial "func/GetSchemaTerms.html" (dict "page" . "taxonomy" "publications_categories") -}}
   {{- $article = merge $article (dict "articleSection" .) -}}
